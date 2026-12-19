@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Courier — Ember Isles Flight</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="sky-courier-app">
+  <canvas id="flight-canvas" width="1280" height="800" aria-label="Sky Courier flight game"></canvas>
+  <div id="touch-controls" aria-label="Touch flight controls">
+    <button data-hold="left" aria-label="Bank left">◀</button>
+    <button data-hold="up" aria-label="Climb">▲</button>
+    <button data-hold="down" aria-label="Descend">▼</button>
+    <button data-hold="right" aria-label="Bank right">▶</button>
+    <button data-hold="throttleUp" aria-label="More throttle">THR+</button>
+    <button data-hold="throttleDown" aria-label="Less throttle">THR−</button>
+    <button id="touch-drop" aria-label="Drop cargo">DROP</button>
+    <button id="touch-pause" aria-label="Pause">❚❚</button>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
