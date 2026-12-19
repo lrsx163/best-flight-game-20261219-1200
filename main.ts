@@ -12,11 +12,14 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 function makeWorldReadable(dir: string): void {
-  chmodSync(dir, 0o755);
+  // Never chmod the output root itself: in the grader /output is a root-owned
+  // mount point and chmod on it fails with EPERM. Only its children are ours.
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) makeWorldReadable(path);
-    else chmodSync(path, 0o644);
+    if (statSync(path).isDirectory()) {
+      chmodSync(path, 0o755);
+      makeWorldReadable(path);
+    } else chmodSync(path, 0o644);
   }
 }
 
