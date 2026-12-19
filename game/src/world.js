@@ -1,4 +1,4 @@
-// Ember Isles world: islands, target rings, cargo pad, storm towers and the home runway.
+// Ember Isles world: islands, landmarks, target rings, cargo pad, storm towers, home runway.
 export function createEmberIslesWorld() {
   return {
     islands: [
@@ -11,13 +11,25 @@ export function createEmberIslesWorld() {
       island(-760, 3300, 820, 440, 80, "Mistral Holm"),
       island(120, 4150, 980, 1150, 96, "Home Island"),
     ],
-    rings: [
-      ring(0, 620, 150), ring(-260, 1080, 190), ring(280, 1520, 165),
-      ring(-340, 2050, 230), ring(240, 2550, 185), ring(-180, 3050, 250),
-      ring(330, 3500, 200), ring(0, 3980, 170),
+    landmarks: [
+      landmark("lighthouse", -560, 620, 118, "Palm Light"),
+      landmark("harbor", 500, 1680, 66, "Lantern Harbor"),
+      landmark("village", -300, 2380, 88, "Cinder Village"),
+      landmark("windmill", 650, 2920, 92, "Gull Windmill"),
+      landmark("lighthouse", -610, 3380, 122, "Mistral Light"),
+      landmark("village", -170, 4050, 96, "Home Village"),
+      landmark("harbor", 430, 4380, 62, "Home Harbor"),
     ],
-    cargoPad: { x: 120, z: 3900, radius: 150, label: "CARGO PAD" },
-    runway: { x: 120, z: 4550, heading: 0, length: 760, width: 92, label: "HOME RUNWAY 36" },
+    rings: [
+      ring(1, 0, 620, 150), ring(2, -260, 1080, 190), ring(3, 280, 1520, 165),
+      ring(4, -340, 2050, 230), ring(5, 240, 2550, 185), ring(6, -180, 3050, 250),
+      ring(7, 330, 3500, 200), ring(8, 0, 3720, 170),
+    ],
+    cargoPad: { x: 120, z: 3900, radius: 150, altitude: 72, label: "CARGO PAD" },
+    runway: {
+      x: 120, z: 4550, heading: 0, length: 760, width: 92, altitude: 62,
+      thresholdZ: 4170, label: "HOME RUNWAY 36",
+    },
     towers: [
       tower(-90, 900, 230), tower(120, 1320, 275), tower(-520, 1900, 310),
       tower(430, 2280, 290), tower(-60, 2780, 340), tower(560, 3220, 300),
@@ -33,8 +45,11 @@ export function createEmberIslesWorld() {
 function island(x, z, width, depth, height, name) {
   return { x, z, width, depth, height, name };
 }
-function ring(x, z, altitude) {
-  return { x, z, altitude, radius: 58, passed: false };
+function landmark(kind, x, z, altitude, name) {
+  return { kind, x, z, altitude, name };
+}
+function ring(number, x, z, altitude) {
+  return { number, x, z, altitude, radius: 58, passed: false };
 }
 function tower(x, z, height) {
   return { x, z, height, radius: 34 };
@@ -43,12 +58,12 @@ function makeCloudBank() {
   const clouds = [];
   let seed = 191219;
   const next = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-  for (let i = 0; i < 42; i++) {
+  for (let i = 0; i < 34; i++) {
     clouds.push({
-      x: -1300 + next() * 2600,
-      z: 250 + next() * 4700,
-      altitude: 300 + next() * 190,
-      size: 90 + next() * 180,
+      x: -1350 + next() * 2700,
+      z: 350 + next() * 4700,
+      altitude: 360 + next() * 170,
+      size: 70 + next() * 130,
     });
   }
   return clouds;
@@ -68,4 +83,7 @@ export function terrainHeightAt(world, x, z) {
 }
 export function distanceToRunway(world, plane) {
   return Math.hypot(plane.x - world.runway.x, plane.z - world.runway.z);
+}
+export function nextTargetRing(world) {
+  return world.rings.find((ring) => !ring.passed) || null;
 }
